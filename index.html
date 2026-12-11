@@ -146,7 +146,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
     <h2 id="now-h">What I'm working on now</h2>
     <div class="now">
       <div class="card"><div class="k" style="color:var(--warn)">Certification · in progress</div><h3>CompTIA Security+</h3><p>Studying threats, identity, network security and incident response. Next step: schedule the exam.</p></div>
-      <div class="card"><div class="k" style="color:var(--info)">Next lab · planned</div><h3>Wazuh custom rule + FIM</h3><p>Writing my own Wazuh rule, testing it with a matching attack, and turning on File Integrity Monitoring.</p></div>
+      <div class="card"><div class="k" style="color:var(--info)">Lab · in progress</div><h3>SailPoint IGA + PAM module</h3><p>Days 1–2 done (aggregation, correlation, JML). Next: roles, access requests, certifications, then Entra PIM and CyberArk.</p></div>
       <div class="card"><div class="k" style="color:var(--ok)">Job search · active</div><h3>Open to SOC, IAM and IT support roles</h3><p>Entry level, any US location. Available for nights, weekends and rotating shifts. Can start immediately.</p></div>
     </div>
   </section>
@@ -285,6 +285,38 @@ InitiatedBy  == Target
         </div>
       </details>
 
+      <details class="case" style="--sev:var(--warn)">
+        <summary>
+          <span class="case-id">CASE-006</span>
+          <h3>Identity governance lab: SailPoint concepts on Active Directory</h3>
+          <span class="chips"><span class="chip warn">Governance</span><span class="chip ok">Closed</span></span>
+          <p class="one">Rebuilt what SailPoint does under the hood with PowerShell: aggregated AD, correlated accounts to an HR feed, then found and fixed a missing joiner, a leaver with access and stale mover access.</p>
+          <span class="toggle"><span class="o">Hide case details ▲</span><span class="c">Open case details ▼</span></span>
+        </summary>
+        <div class="body">
+          <ol class="timeline">
+            <li><span class="step">Aggregate</span><span>Pulled every AD account, attribute and group membership into a CSV, the way SailPoint aggregates a source.</span></li>
+            <li><span class="step">Detect</span><span>Flagged a contractor with no HR record holding HR data access, a disabled leaver still in Finance groups, and two users whose groups did not match their department.</span></li>
+            <li><span class="step">Correlate</span><span>Matched accounts to an HR feed (the authoritative source), primary by EmployeeID with a name fallback. Fixed a name-only match by writing the EmployeeID to AD.</span></li>
+            <li><span class="step">Remediate</span><span>Created the missing new hire from the HR record, stripped the terminated user's groups, removed old-role access and recorded an owner for an orphaned service account.</span></li>
+            <li><span class="step">Review</span><span>Left one cross-department access for manager certification instead of removing it myself, then proved the fixes with a before/after correlation report.</span></li>
+          </ol>
+          <div class="side">
+            <div class="box">
+              <div class="k">Correlation result</div>
+<pre class="alert">identities:  <b>7/7</b> correlated (EmployeeID)
+joiners:     0 missing
+leavers:     0 holding access
+orphans:     svc-sql (owner assigned)
+review:      aarav.patel -> manager</pre>
+            </div>
+            <div class="box"><div class="k">Tools</div><div class="tags"><span class="tag">PowerShell</span><span class="tag">ActiveDirectory module</span><span class="tag">CSV</span><span class="tag">SailPoint IGA concepts</span></div></div>
+            <div class="box"><div class="k">Lesson</div><p>Removing wrong access is only half the job: the users still need the right access, which is what roles solve next.</p></div>
+            <div class="box"><div class="k">Evidence</div><p><a href="https://github.com/Somanathtallapu/ad-identity-lab/tree/main/iga-lab">ad-identity-lab/iga-lab</a></p></div>
+          </div>
+        </div>
+      </details>
+
     </div>
   </section>
 
@@ -292,7 +324,7 @@ InitiatedBy  == Target
     <h2 id="skills-h">Skills</h2>
     <div class="card">
       <div class="skillrow"><span class="k">Security monitoring</span><span>Wazuh SIEM, alert triage, Windows Security event IDs, MITRE ATT&amp;CK, detection coverage gaps</span></div>
-      <div class="skillrow"><span class="k">Identity &amp; access</span><span>Active Directory, Microsoft Entra ID, joiner/mover/leaver, RBAC, delegated admin, SSO (OIDC), MFA, Conditional Access design</span></div>
+      <div class="skillrow"><span class="k">Identity &amp; access</span><span>Active Directory, Microsoft Entra ID, joiner/mover/leaver, RBAC, delegated admin, SSO (OIDC), MFA, Conditional Access design, identity governance (aggregation, correlation, SailPoint concepts)</span></div>
       <div class="skillrow"><span class="k">Automation</span><span>PowerShell, ActiveDirectory module, Microsoft Graph SDK, CSV reporting</span></div>
       <div class="skillrow"><span class="k">Systems</span><span>Windows Server 2025, Group Policy, DNS, Windows 11, Kali Linux, VirtualBox</span></div>
       <div class="skillrow"><span class="k">Professional</span><span>Technical write-ups, GitHub documentation, Microsoft Office</span></div>
@@ -304,6 +336,7 @@ InitiatedBy  == Target
     <div class="grid2">
       <div class="card"><h3>M.S., Computer Information Systems</h3><p>Rivier University, Nashua, NH · Mar 2026</p></div>
       <div class="card"><h3>Bachelor of Business Administration</h3><p>Osmania University, Hyderabad, India · Jun 2023</p></div>
+      <div class="card"><h3>SailPoint Identity Security Leader Credential</h3><p>SailPoint Technologies · Dec 2026 · <a href="https://www.credly.com/badges/f2561d03-db51-421f-856e-961d878fda1f">Verify on Credly</a></p></div>
       <div class="card"><h3>CompTIA Security+</h3><p>In progress</p></div>
       <div class="card"><h3>Cisco Networking Academy</h3><p>Introduction to Cybersecurity · Computer Hardware Basics · Introduction to IoT · Introduction to Data Science · plus Internet of Everything (The Open University)</p></div>
       <div class="card"><h3>Availability</h3><p>Ready to start now · nights, weekends and rotating shifts · valid US driver's license</p></div>
